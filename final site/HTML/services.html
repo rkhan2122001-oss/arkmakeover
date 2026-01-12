@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services & Booking | ARK Makeover Salon</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#fff;--text:#111;--muted:#555;--card:#fafafa;
+--accent:#d4a373;--shadow:rgba(0,0,0,.08)
+}
+body{margin:0;font-family:Inter,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1200px;margin:auto;padding:20px}
+
+header{display:flex;justify-content:space-between;align-items:center;
+border-bottom:1px solid #eee;padding:15px 0}
+header img{height:60px}
+nav a{text-decoration:none;font-weight:600;margin-left:20px;color:var(--text)}
+nav a:hover{color:var(--accent)}
+
+h1{text-align:center;font-family:Georgia,serif;margin:50px 0 20px}
+h3{text-align:center;color:var(--muted);margin-bottom:30px}
+
+.services-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px
+}
+.service-card{
+background:var(--card);padding:20px;border-radius:14px;
+box-shadow:0 4px 15px var(--shadow);text-align:center
+}
+.service-card p{color:var(--muted);font-size:.95rem}
+.price{font-weight:700;color:var(--accent);margin:10px 0}
+
+.btn{
+background:var(--text);color:#fff;padding:10px 18px;
+border-radius:8px;border:none;cursor:pointer;font-weight:600
+}
+.btn:hover{background:var(--accent);color:#111}
+
+/* CART */
+.cart{
+position:fixed;right:20px;top:90px;width:320px;
+background:var(--card);border-radius:16px;padding:15px;
+box-shadow:0 10px 25px var(--shadow);
+max-height:80vh;overflow:auto
+}
+.cart h3{text-align:center;margin-bottom:10px}
+.cart-item{
+display:flex;justify-content:space-between;align-items:center;
+border-bottom:1px solid #eee;padding:8px 0;font-size:.9rem
+}
+.remove{border:none;background:none;color:red;font-weight:bold;cursor:pointer}
+.total{font-weight:700;display:flex;justify-content:space-between;margin-top:10px}
+
+/* BOOKING */
+.booking{
+margin-top:80px;background:var(--card);
+padding:25px;border-radius:16px;
+box-shadow:0 10px 25px var(--shadow)
+}
+.booking h2{text-align:center;margin-bottom:20px}
+.booking form{display:grid;gap:15px}
+.booking input{
+padding:12px;border-radius:10px;border:1px solid #ddd;font-size:.95rem
+}
+.confirm{
+background:var(--text);color:#fff;border:none;
+padding:14px;border-radius:12px;font-weight:600;cursor:pointer
+}
+.confirm:hover{background:var(--accent);color:#111}
+
+footer{text-align:center;margin:60px 0 20px;color:var(--muted)}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+<img src="ARKfinallogo.png">
+<nav>
+<a href="index.html">Home</a>
+<a href="aboutus.html">About</a>
+<a href="gallery.html">Gallery</a>
+<a href="contactus.html">Contact</a>
+</nav>
+</header>
+
+<!-- MEN -->
+<h1>MEN'S SERVICES</h1>
+<h3>Multiple services can be selected</h3>
+
+<div class="services-grid">
+<script>
+const menServices=[
+["Shaving",50,15],["Hair Cut",100,30],["Deep Conditioning",150,30],
+["Face Massage",150,20],["D-Tan",150,20],["Bleach",150,20],
+["Clean Up",300,30],["Hair Spa",400,45],["Hair Color",400,60],
+["Facial",400,45],["Full Highlight",500,90],["Detox Facial",500,60],
+["Smoothing",700,120],["Keratin",700,120],
+["Ultra Sonic Treatment",800,90],["High Frequency Treatment",800,60],
+["Anti Acne Treatment",800,60]
+];
+document.write(menServices.map(s=>`
+<div class="service-card">
+<h3>${s[0]}</h3>
+<div class="price">₹${s[1]} • ${s[2]} min</div>
+<button class="btn" onclick="addToCart('${s[0]}',${s[1]},${s[2]})">
+Add to Cart</button>
+</div>`).join(""));
+</script>
+</div>
+
+<!-- WOMEN -->
+<h1>WOMEN'S SERVICES</h1>
+
+<div class="services-grid">
+<script>
+const womenServices=[
+["Hair Cut",150,45],["Full Arm Wax",200,30],["Clean Up",300,30],
+["Deep Conditioning",350,40],["Facial",500,45],["Hair Spa",600,60],
+["Ultra Sonic Treatment",800,75],["Galvanic Treatment",800,60],
+["Anti Acne Treatment",800,60],["Anti Dandruff Treatment",800,60],
+["Full Hair Color",1700,120],["Smoothing",2500,150],
+["Keratin",2500,150],["Botox",3000,180]
+];
+document.write(womenServices.map(s=>`
+<div class="service-card">
+<h3>${s[0]}</h3>
+<div class="price">₹${s[1]} • ${s[2]} min</div>
+<button class="btn" onclick="addToCart('${s[0]}',${s[1]},${s[2]})">
+Add to Cart</button>
+</div>`).join(""));
+</script>
+</div>
+
+<!-- CART -->
+<div class="cart">
+<h3>Your Cart</h3>
+<div id="cart"></div>
+<div class="total"><span>Total Time</span><span id="totalTime">0 min</span></div>
+<div class="total"><span>Total Price</span><span id="totalPrice">₹0</span></div>
+</div>
+
+<!-- BOOKING -->
+<div class="booking">
+<h2>Confirm Booking</h2>
+<form onsubmit="sendToWhatsApp(event)">
+<input type="text" placeholder="Full Name" required>
+<input type="tel" id="phone" placeholder="Mobile Number" required>
+<input type="date" required>
+<input type="time" required>
+<button class="confirm">Confirm Appointment</button>
+</form>
+</div>
+
+<footer>© 2020 ARK Makeover Salon. All Rights Reserved.</footer>
+</div>
+<script>
+/* ================= CART LOGIC ================= */
+let cart = [];
+
+/* Add service to cart */
+function addToCart(name, price, time) {
+  const existing = cart.find(item => item.name === name);
+
+  if (existing) {
+    existing.qty += 1;
+    existing.price += price;
+    existing.time += time;
+  } else {
+    cart.push({
+      name,
+      unitPrice: price,
+      unitTime: time,
+      price,
+      time,
+      qty: 1
+    });
+  }
+  renderCart();
+}
+
+/* Remove service */
+function removeItem(index) {
+  cart.splice(index, 1);
+  renderCart();
+}
+
+/* Render cart UI */
+function renderCart() {
+  const cartBox = document.getElementById("cart");
+  const totalPriceEl = document.getElementById("totalPrice");
+  const totalTimeEl = document.getElementById("totalTime");
+
+  let totalPrice = 0;
+  let totalTime = 0;
+
+  if (cart.length === 0) {
+    cartBox.innerHTML = "<p>No services added</p>";
+    totalPriceEl.textContent = "₹0";
+    totalTimeEl.textContent = "0 min";
+    return;
+  }
+
+  cartBox.innerHTML = cart.map((item, i) => {
+    totalPrice += item.price;
+    totalTime += item.time;
+
+    return `
+      <div class="cart-item">
+        <span>
+          ${item.name} × ${item.qty}<br>
+          <small>${item.time} min</small>
+        </span>
+        <span>
+          ₹${item.price}
+          <button class="remove" onclick="removeItem(${i})">×</button>
+        </span>
+      </div>
+    `;
+  }).join("");
+
+  totalPriceEl.textContent = "₹" + totalPrice;
+  totalTimeEl.textContent = totalTime + " min";
+}
+
+/* ================= WHATSAPP BOOKING ================= */
+function sendToWhatsApp(e) {
+  e.preventDefault();
+
+  if (cart.length === 0) {
+    alert("Please select at least one service.");
+    return;
+  }
+
+  const name = document.querySelector('input[type="text"]').value;
+  const phone = document.getElementById("phone").value;
+  const date = document.querySelector('input[type="date"]').value;
+  const time = document.querySelector('input[type="time"]').value;
+
+  let servicesText = cart.map(item =>
+    `• ${item.name} × ${item.qty} (₹${item.price}, ${item.time} min)`
+  ).join("%0A");
+
+  const totalPrice = cart.reduce((s, i) => s + i.price, 0);
+  const totalTime = cart.reduce((s, i) => s + i.time, 0);
+
+  const message =
+`Hello ARK Makeover Salon,%0A%0A
+Name: ${name}%0A
+Phone: ${phone}%0A
+Date: ${date}%0A
+Time: ${time}%0A%0A
+Selected Services:%0A${servicesText}%0A%0A
+Total Time: ${totalTime} min%0A
+Total Price: ₹${totalPrice}`;
+
+  const salonNumber = "918882752567"; // 🔴 replace with salon WhatsApp number
+  window.open(`https://wa.me/${salonNumber}?text=${message}`, "_blank");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const dateInput = document.querySelector('input[type="date"]');
+  const timeInput = document.querySelector('input[type="time"]');
+
+  /* ---------- BLOCK PAST DATES ---------- */
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, "0");
+  const dd = String(today.getDate()).padStart(2, "0");
+
+  const minDate = `${yyyy}-${mm}-${dd}`;
+  dateInput.setAttribute("min", minDate);
+
+  /* ---------- HANDLE TIME BLOCKING ---------- */
+  function updateTimeRestriction() {
+    const selectedDate = dateInput.value;
+    const now = new Date();
+
+    if (selectedDate === minDate) {
+      // If booking is for today → block past time
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      timeInput.min = `${hours}:${minutes}`;
+    } else {
+      // Future date → allow all times
+      timeInput.removeAttribute("min");
+    }
+  }
+
+  dateInput.addEventListener("change", updateTimeRestriction);
+  updateTimeRestriction(); // run on page load
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  const phoneInput = document.getElementById("phone");
+
+  phoneInput.addEventListener("input", function () {
+    // Remove any non-numeric characters
+    this.value = this.value.replace(/\D/g, "");
+
+    // Limit to 10 digits
+    if (this.value.length > 10) {
+      this.value = this.value.slice(0, 10);
+    }
+  });
+
+  phoneInput.addEventListener("keypress", function (e) {
+    // Block non-numeric keys
+    if (e.key < "0" || e.key > "9") {
+      e.preventDefault();
+    }
+  });
+});
+
+</script>
+
+</body>
+</html>

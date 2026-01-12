@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARK Makeover — Contact Us</title>
+  <link rel="icon" type="image/png" href="frame8.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --max: 1100px;
+      --accent: #d4a373;
+      --dark: #111;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, 'Segoe UI', Arial;
+      background: linear-gradient(180deg,#fff,#f5f5f7);
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    header .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header img {
+      height: 46px;
+      width: auto;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    nav a:hover {
+      background: #f2f2f2;
+    }
+
+    nav a.active {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: #fff;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 6px 30px rgba(8,15,25,0.04);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: #444;
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* Card */
+    .card {
+      background: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(12,18,30,0.04);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+    .row .col { flex: 1; }
+
+    @media (max-width: 600px) {
+      .row { flex-direction: column; }
+    }
+
+    .btn {
+      background: var(--accent);
+      color: var(--dark);
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #e0b98a; }
+    .btn.ghost {
+      background: transparent;
+      border: 2px solid var(--dark);
+      color: var(--dark);
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 12px; }
+    .info-item { display: flex; gap: 10px; align-items: flex-start; }
+    .info-item strong { display: block; }
+
+    .socials { display: flex; gap: 8px; margin-top: 6px; }
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #f3f3f3;
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .map {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e6e6e6;
+    }
+
+    .small-note {
+      font-size: 13px;
+      color: #666;
+      margin-top: 6px;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 480px) {
+      body { font-size: 15px; }
+      .hero { flex-direction: column; align-items: flex-start; }
+      .hero h1 { font-size: 20px; }
+      header { flex-direction: column; align-items: flex-start; }
+      nav { justify-content: flex-start; gap: 10px; }
+      .btn { width: 100%; }
+    }
+
+    /* Dark Mode */
+    body.dark-mode {
+      background: #070707;
+      color: #f1f1f1;
+    }
+    body.dark-mode .card {
+      background: #0f0f10;
+      border: 1px solid #202026;
+    }
+    body.dark-mode input,
+    body.dark-mode textarea {
+      background: #121214;
+      color: #eee;
+      border: 1px solid #222;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="ARKfinallogo.png" alt="ARK Makeover logo">
+        <div>
+          <div style="font-weight:800">ARK Makeover</div>
+          <div style="font-size:12px;color:#666">Luxury Salon & Beauty Studio</div>
+        </div>
+      </div>
+      <nav>
+        <a href="site.html">Home</a>
+        <a href="sevices.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="aboutus.html">About</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="left">
+        <h1>Get in touch — we’d love to help</h1>
+        <p>Questions about our services, appointments, or bridal packages? Message us using the form, call, or WhatsApp — we reply quickly.</p>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:800">Walk-in Hours</div>
+        <div style="color:#444">Mon–Sun • 9:00 AM — 10:00 PM</div>
+        <div style="margin-top:10px"><a class="btn" href="site.html#step-1">Book Appointment</a></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Left: Form & Info -->
+      <div>
+        <div class="card" id="form">
+          <h3 style="margin-bottom:12px">Send us a message</h3>
+          <form id="contactForm">
+            <div class="row">
+              <div class="col">
+                <label for="fname">First name</label>
+                <input id="fname" name="firstName" type="text" required>
+              </div>
+              <div class="col">
+                <label for="lname">Last name</label>
+                <input id="lname" name="lastName" type="text" required>
+              </div>
+            </div>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+
+            <label for="phone">Phone (10 digits)</label>
+            <input id="phone" name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" required>
+
+            <label for="service">Services For</label>
+            <select id="service" name="service">
+              <option value="">— Choose —</option>
+              <option>MEN'S</option>
+              <option>WOMEN'S</option>
+            </select>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us what you need (optional)"></textarea>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+              <button type="submit" class="btn">Send Message</button>
+              <button type="button" id="whatsappBtn" class="btn ghost">Message on WhatsApp</button>
+            </div>
+
+            <div class="small-note">We will not share your details. By contacting you agree to our privacy policy.</div>
+          </form>
+        </div>
+
+        <div style="margin-top:16px" class="card">
+          <h4>Other ways to reach us</h4>
+          <div class="contact-info">
+            <div class="info-item">📍 <div><strong>Address</strong><div>Shop #4, Sangam Vihar Main Rd, New Delhi</div></div></div>
+            <div class="info-item">📞 <div><strong>Phone</strong><div><a href="tel:+918882752567">+91 88827 52567</a></div></div></div>
+            <div class="info-item">✉️ <div><strong>Email</strong><div><a href="mailto:hello@arkmakeover.com">hello@arkmakeover.com</a></div></div></div>
+            <div class="info-item">⏰ <div><strong>Hours</strong><div>Mon–Sat: 9am–8pm • Sun: 10am–6pm</div></div></div>
+            <div class="socials">
+              <a href="#" title="Instagram">IG</a>
+              <a href="#" title="Facebook">FB</a>
+              <a href="#" title="YouTube">YT</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Map & Quick Book -->
+      <aside>
+        <div class="card">
+          <h4>Find us</h4>
+          <div class="map">
+            <iframe width="100%" height="260" frameborder="0" style="border:0"
+              src="https://www.google.com/maps?q=Sangam%20Vihar%20New%20Delhi&output=embed"
+              allowfullscreen></iframe>
+          </div>
+          <div class="small-note">Map is a placeholder — update with your exact location in production.</div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h4>Quick Book</h4>
+          <p style="color:#444">Choose a service and open booking in WhatsApp.</p>
+          <div style="display:grid;gap:8px;margin-top:8px">
+            <button class="btn" onclick="openBooking('Precision Cuts')">Precision Cuts</button>
+            <button class="btn" onclick="openBooking('Bridal Styling')">Bridal Styling</button>
+            <button class="btn" onclick="openBooking('Color Artistry')">Color Artistry</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div style="margin-top:16px;color:#777">© ARK Makeover — All rights reserved</div>
+    </footer>
+  </div>
+
+  <script>
+    const whatsappNumber = '918882752567';
+    document.getElementById('whatsappBtn').addEventListener('click', () => {
+      const text = encodeURIComponent('Hi ARK Makeover, I would like to enquire about a service.');
+      window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const msg = `New contact from website:\nName: ${data.get('firstName')} ${data.get('lastName')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone')}\nService: ${data.get('service')}\nMessage: ${data.get('message')}`;
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+      e.target.querySelector('button[type="submit"]').textContent = 'Sent!';
+      setTimeout(() => {
+        e.target.querySelector('button[type="submit"]').textContent = 'Send Message';
+        e.target.reset();
+      }, 1600);
+    });
+
+    function openBooking(service) {
+      const msg = encodeURIComponent(`Hi ARK Makeover, I would like to book: ${service}`);
+      window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>

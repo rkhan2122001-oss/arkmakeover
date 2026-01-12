@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking | ARK Makeover Salon</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#fff;--text:#111;--muted:#555;--card:#fafafa;--accent:#d4a373;--shadow:rgba(0,0,0,0.08)
+}
+body{
+margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)
+}
+.container{
+max-width:900px;margin:40px auto;padding:20px
+}
+h1{
+text-align:center;font-family:Georgia,serif;margin-bottom:10px
+}
+.sub{
+text-align:center;color:var(--muted);margin-bottom:30px
+}
+.card{
+background:var(--card);border-radius:16px;padding:20px;box-shadow:0 8px 20px var(--shadow);margin-bottom:25px
+}
+.cart-item{
+display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee
+}
+.cart-item:last-child{border-bottom:none}
+.cart-item span{font-size:0.95rem}
+.remove{
+background:none;border:none;color:red;font-weight:bold;cursor:pointer
+}
+.total{
+display:flex;justify-content:space-between;font-weight:700;margin-top:15px
+}
+form{
+display:grid;gap:15px
+}
+input{
+padding:12px;border-radius:10px;border:1px solid #ddd;font-size:0.95rem
+}
+button{
+padding:14px;border-radius:12px;border:none;font-weight:600;cursor:pointer
+}
+.confirm{
+background:var(--text);color:#fff
+}
+.confirm:hover{background:var(--accent);color:#111}
+.add-more{
+display:block;text-align:center;margin-top:10px;color:var(--accent);text-decoration:none;font-weight:600
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Confirm Your Booking</h1>
+<p class="sub">Review services, add more, or confirm appointment</p>
+
+<div class="card">
+<h3>Your Cart</h3>
+<div id="cart"></div>
+
+<div class="total">
+<span>Total Time</span>
+<span id="totalTime">0 min</span>
+</div>
+
+<div class="total">
+<span>Total Amount</span>
+<span id="totalPrice">₹0</span>
+</div>
+
+<a href="services.html" class="add-more">+ Add More Services</a>
+</div>
+
+<div class="card">
+<h3>Your Details</h3>
+<form onsubmit="confirmBooking(event)">
+<input type="text" placeholder="Full Name" required>
+<input type="tel" id="phone" placeholder="Mobile Number" required>
+<input type="date" id="date" required>
+<input type="time" id="time" required>
+<button class="confirm">Confirm Booking</button>
+</form>
+</div>
+
+</div>
+
+<script>
+/* ---------------- CART LOGIC ---------------- */
+let cart = [];
+
+function addToCart(name, price, time) {
+  cart.push({ name, price, time });
+  renderCart();
+}
+
+function removeItem(i) {
+  cart.splice(i, 1);
+  renderCart();
+}
+
+function renderCart() {
+  let html = "", tp = 0, tt = 0;
+
+  cart.forEach((c, i) => {
+    tp += c.price;
+    tt += c.time;
+    html += `
+      <div class="cart-item">
+        <span>${c.name} (${c.time} min)</span>
+        <span>₹${c.price}
+          <button class="remove" onclick="removeItem(${i})">×</button>
+        </span>
+      </div>`;
+  });
+
+  document.getElementById("cart").innerHTML =
+    html || "<p>No services added</p>";
+
+  document.getElementById("totalPrice").textContent = "₹" + tp;
+  document.getElementById("totalTime").textContent = tt + " min";
+}
+
+/* ---------------- DATE & TIME VALIDATION ---------------- */
+const dateInput = document.getElementById("date");
+const timeInput = document.getElementById("time");
+
+// Disable past dates
+const today = new Date();
+dateInput.min = today.toISOString().split("T")[0];
+
+// Handle time restriction
+function setMinTime() {
+  const now = new Date();
+  const selectedDate = new Date(dateInput.value);
+
+  if (selectedDate.toDateString() === now.toDateString()) {
+    timeInput.min = now.toTimeString().slice(0, 5);
+  } else {
+    timeInput.min = "09:00"; // salon opening time
+  }
+}
+
+dateInput.addEventListener("change", setMinTime);
+window.addEventListener("load", setMinTime);
+
+/* ---------------- PHONE INPUT SAFETY ---------------- */
+const phoneInput = document.getElementById("phone");
+phoneInput.maxLength = 10;
+phoneInput.addEventListener("input", () => {
+  phoneInput.value = phoneInput.value.replace(/[^0-9]/g, "").slice(0, 10);
+});
+
+/* ---------------- CONFIRM BOOKING & WHATSAPP ---------------- */
+function confirmBooking(e) {
+  e.preventDefault();
+
+  if (cart.length === 0) {
+    alert("Please add at least one service");
+    return;
+  }
+
+  const name = document.querySelector("input[type='text']").value.trim();
+  const phone = phoneInput.value;
+  const date = dateInput.value;
+  const time = timeInput.value;
+
+  if (phone.length !== 10) {
+    alert("Please enter a valid 10-digit mobile number");
+    return;
+  }
+
+  let serviceText = "";
+  let totalPrice = 0;
+  let totalTime = 0;
+
+  cart.forEach((c, i) => {
+    serviceText += `${i + 1}. ${c.name} - ₹${c.price} (${c.time} min)%0A`;
+    totalPrice += c.price;
+    totalTime += c.time;
+  });
+
+  const message =
+    `Hello ARK Makeover Salon 👋%0A%0A` +
+    `*New Appointment Request*%0A%0A` +
+    `👤 Name: ${name}%0A` +
+    `📞 Phone: ${phone}%0A` +
+    `📅 Date: ${date}%0A` +
+    `⏰ Time: ${time}%0A%0A` +
+    `💇 Services:%0A${serviceText}%0A` +
+    `⏳ Total Time: ${totalTime} min%0A` +
+    `💰 Total Amount: ₹${totalPrice}%0A%0A` +
+    `Please confirm my booking.`;
+
+  const whatsappNumber = "918882752567"; // ✅ COUNTRY CODE REQUIRED
+
+  window.location.href =
+    `https://wa.me/${whatsappNumber}?text=${message}`;
+
+  cart = [];
+  renderCart();
+}
+</script>
+</body>
+</html>
